@@ -6,10 +6,11 @@ class Solution:
 
         rows = len(image)
         cols = len(image[0])
-        image_copy = deepcopy(image)
 
         queue = deque()
-        image_copy[sr][sc] = color
+        original_color = image[sr][sc]
+
+        image[sr][sc] = color
         queue.append((sr, sc))
 
         while len(queue) != 0:
@@ -22,19 +23,26 @@ class Solution:
                 for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
                     new_i, new_j = i + dx, j + dy
 
-                    if new_i < 0 or new_i == rows or new_j < 0 or  new_j == cols: # out of index
-                        continue
-                    if image_copy[new_i][new_j] != image[sr][sc]:
+                    if new_i < 0 or new_i == rows or new_j < 0 or new_j == cols:
                         continue
 
-                    image_copy[new_i][new_j] = color
+                    if image[new_i][new_j] != original_color:
+                        continue
+
+                    image[new_i][new_j] = color
                     queue.append((new_i, new_j))
 
-        return image_copy
+        return image
 
+#Optimal (BFS)
 
+#Already same color? → no changes needed
+#Store original color to identify connected cells
+#Change starting cell first → prevents revisiting
+#Queue processes cells level by level
+#Check 4 adjacent cells for the original color
+#Matching cell? → recolor and add to queue
+#Continue until all connected cells are filled
 
-
-
-
-        
+#TC → O(rows × cols)
+#SC → O(rows × cols)  (queue)
