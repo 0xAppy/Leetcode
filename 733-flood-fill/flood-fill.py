@@ -1,48 +1,45 @@
 class Solution:
     def floodFill(self, image: list[list[int]], sr: int, sc: int, color: int) -> list[list[int]]:
 
+        # edge case
         if image[sr][sc] == color:
             return image
 
         rows = len(image)
         cols = len(image[0])
 
-        queue = deque()
+        visited = [0] * (rows * cols)
         original_color = image[sr][sc]
-
         image[sr][sc] = color
-        queue.append((sr, sc))
 
-        while len(queue) != 0:
+        def backttracking(image, visited, sr, sc):
 
-            n = len(queue)
+            for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+                new_i, new_j = sr + dx, sc + dy
 
-            for _ in range(n):
-                i, j = queue.popleft()
+                if new_i < 0 or new_i == rows or new_j < 0 or new_j == cols:
+                    continue
 
-                for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
-                    new_i, new_j = i + dx, j + dy
+                if image[new_i][new_j] != original_color:
+                    continue
 
-                    if new_i < 0 or new_i == rows or new_j < 0 or new_j == cols:
-                        continue
+                image[new_i][new_j] = color
+                backttracking(image, visited, new_i, new_j)
 
-                    if image[new_i][new_j] != original_color:
-                        continue
-
-                    image[new_i][new_j] = color
-                    queue.append((new_i, new_j))
-
+        backttracking(image, visited, sr, sc)
         return image
 
-#Optimal (BFS)
+#Optimal (DFS / Recursion)
 
 #Already same color? → no changes needed
 #Store original color to identify connected cells
-#Change starting cell first → prevents revisiting
-#Queue processes cells level by level
-#Check 4 adjacent cells for the original color
-#Matching cell? → recolor and add to queue
-#Continue until all connected cells are filled
+#Explore all 4 adjacent directions
+#Matching color found? → recolor immediately
+#Recurse to explore its connected neighbors
+#Continue until the entire connected region is filled
 
 #TC → O(rows × cols)
-#SC → O(rows × cols)  (queue)
+#SC → O(rows × cols)  (recursion stack)
+
+
+        
