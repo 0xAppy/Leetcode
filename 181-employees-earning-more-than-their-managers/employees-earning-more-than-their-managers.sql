@@ -2,7 +2,4 @@ SELECT e2.name AS Employee
 FROM Employee e1
 JOIN Employee e2
 ON e1.id = e2.managerId
-WHERE e1.salary < e2.salary;
-
-
-# 00:08
+WHERE e1.salary < e2.salary
