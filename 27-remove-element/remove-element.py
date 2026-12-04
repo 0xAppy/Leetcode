@@ -1,20 +1,19 @@
 class Solution:
-    def removeElement(self, nums: List[int], val: int) -> int:
+    def removeElement(self, nums: list[int], val: int) -> int:
+        
+        n = len(nums)
+        l, r = 0, n - 1
 
-        k = 0
-        for num in nums:
-            if num != val:
-                nums[k] = num
-                k += 1
+        while l <= r:
+            if nums[r] == val:
+                r -= 1
+                
+            elif nums[l] == val:
+                nums[l], nums[r] = nums[r], nums[l]
+                l += 1
+                r -= 1
 
-        return k
+            else:
+                l += 1
 
-#Optimal (Two Pointers)
-
-#k tracks the next valid position
-#Skip elements equal to val
-#Keep valid elements at the front
-#Return count of valid elements
-
-#TC → O(n)
-#SC → O(1)
+        return l
